@@ -1,0 +1,164 @@
+[
+  {
+    "id": "PG001",
+    "title": "Non-concurrent index creation",
+    "severity": "error",
+    "guidance": "Use CREATE INDEX CONCURRENTLY outside a transaction."
+  },
+  {
+    "id": "PG002",
+    "title": "Dropping a column",
+    "severity": "error",
+    "guidance": "Deprecate consumers before removing the column."
+  },
+  {
+    "id": "PG003",
+    "title": "Changing a column type",
+    "severity": "error",
+    "guidance": "Check binary compatibility; consider expand/backfill/contract."
+  },
+  {
+    "id": "PG004",
+    "title": "Adding NOT NULL column without default",
+    "severity": "error",
+    "guidance": "Add nullable, backfill, then enforce NOT NULL."
+  },
+  {
+    "id": "PG005",
+    "title": "Adding validated foreign key",
+    "severity": "error",
+    "guidance": "Add NOT VALID then VALIDATE CONSTRAINT separately."
+  },
+  {
+    "id": "PG006",
+    "title": "Renaming an object",
+    "severity": "error",
+    "guidance": "Use an expand/contract deployment."
+  },
+  {
+    "id": "PG007",
+    "title": "Dropping index without CONCURRENTLY",
+    "severity": "error",
+    "guidance": "Use DROP INDEX CONCURRENTLY where supported."
+  },
+  {
+    "id": "PG008",
+    "title": "Concurrent index operation inside transaction",
+    "severity": "error",
+    "guidance": "Run outside BEGIN/COMMIT."
+  },
+  {
+    "id": "PG010",
+    "title": "Adding UNIQUE constraint",
+    "severity": "error",
+    "guidance": "Consider a concurrent unique index and attach it where applicable."
+  },
+  {
+    "id": "PG011",
+    "title": "Dropping a table",
+    "severity": "error",
+    "guidance": "Verify retention and application dependencies."
+  },
+  {
+    "id": "PG012",
+    "title": "Adding validated CHECK constraint",
+    "severity": "error",
+    "guidance": "Add NOT VALID and validate separately."
+  },
+  {
+    "id": "PG013",
+    "title": "Legacy SET NOT NULL diagnostic (superseded by PG025)",
+    "severity": "error",
+    "guidance": "Validate an equivalent CHECK constraint first."
+  },
+  {
+    "id": "PG014",
+    "title": "Adding column with default on PostgreSQL 10",
+    "severity": "error",
+    "guidance": "Use controlled backfill or evaluate upgrading PostgreSQL."
+  },
+  {
+    "id": "PG015",
+    "title": "Prisma concurrent index migration",
+    "severity": "warning",
+    "guidance": "Use a separately managed nontransactional migration."
+  },
+  {
+    "id": "PG016",
+    "title": "Drizzle concurrent index migration",
+    "severity": "warning",
+    "guidance": "Use a separately managed nontransactional migration."
+  },
+  {
+    "id": "PG017",
+    "title": "Potential cross-file dependency or Flyway transaction advisory",
+    "severity": "warning",
+    "guidance": "Review migration order; this is a heuristic."
+  },
+  {
+    "id": "PG019",
+    "title": "MERGE requires PostgreSQL 15+",
+    "severity": "error",
+    "guidance": "Use a compatible INSERT ... ON CONFLICT pattern where applicable."
+  },
+  {
+    "id": "PG020",
+    "title": "UNIQUE NULLS NOT DISTINCT requires PostgreSQL 15+",
+    "severity": "error",
+    "guidance": "Use a version-compatible uniqueness strategy."
+  },
+  {
+    "id": "PG021",
+    "title": "Volatile default may rewrite table",
+    "severity": "error",
+    "guidance": "Add column, backfill in batches, then set default."
+  },
+  {
+    "id": "PG022",
+    "title": "SET LOGGED rewrites table",
+    "severity": "error",
+    "guidance": "Schedule controlled maintenance and evaluate alternatives."
+  },
+  {
+    "id": "PG023",
+    "title": "TRUNCATE removes table rows",
+    "severity": "error",
+    "guidance": "Confirm retention, backups and downstream dependencies."
+  },
+  {
+    "id": "PG024",
+    "title": "Dropping a constraint",
+    "severity": "error",
+    "guidance": "Review dependent queries and data-integrity requirements."
+  },
+  {
+    "id": "PG025",
+    "title": "SET NOT NULL may scan table",
+    "severity": "error",
+    "guidance": "Backfill and validate a CHECK constraint first where appropriate."
+  },
+  {
+    "id": "PG026",
+    "title": "Visible positive lock_timeout before selected DDL; session and explicit transaction tracking is conservative. External settings, implicit runner transactions and dynamic SQL are not proven.",
+    "severity": "opt-in",
+    "guidance": "Visible positive lock_timeout before selected DDL; session and explicit transaction tracking is conservative. External settings, implicit runner transactions and dynamic SQL are not proven."
+  },
+  {
+    "id": "PG027",
+    "title": "Integer primary keys declared in CREATE TABLE; no existing schema or sequence inspection.",
+    "severity": "opt-in",
+    "guidance": "Integer primary keys declared in CREATE TABLE; no existing schema or sequence inspection."
+  },
+  {
+    "id": "PG028",
+    "title": "Concurrent index operations in multi-statement Prisma migrations; advisory, not proof of transaction wrapping.",
+    "severity": "opt-in",
+    "guidance": "Concurrent index operations in multi-statement Prisma migrations; advisory, not proof of transaction wrapping."
+  },
+  {
+    "id": "PG029",
+    "title": "Bounded varchar and timestamp without time zone in CREATE TABLE or ALTER column definitions; legitimate uses exist.",
+    "severity": "opt-in",
+    "guidance": "Bounded varchar and timestamp without time zone in CREATE TABLE or ALTER column definitions; legitimate uses exist."
+  }
+]
