@@ -32,3 +32,7 @@ The playground uses a dependency-free highlighted textarea, not Monaco. Highligh
 Public Vercel deployment requires UPSTASH_REDIS_REST_URL and UPSTASH_REDIS_REST_TOKEN (see .env.example). The shared fixed-window quota is 60 requests per minute across the deployment, not a per-user quota; Redis failure blocks analysis. Set PGSAFE_REQUIRE_RATE_LIMIT=1 on other public hosts. This is not a hostile-input sandbox. Verify hosted CLI tracing, abuse controls and actual Redis integration before launch. No SQL is executed.
 
 CI checks dependencies, unit tests and build. Browser and real API smoke tests must still be run on the target deployment. Keep the existing working v1.0 folder as a rollback.
+
+## Release and migration guide update
+
+The guides, demo and release summaries distinguish the published stable CLI from the opt-in rehearsal RC and unreleased Dependency Explorer preview. Demos use reviewed synthetic evidence and run without public database execution.
