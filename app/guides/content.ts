@@ -1,14 +1,26 @@
 export const releases = {
   stable: { version: '3.0.0', tag: 'latest' },
-  candidate: { version: '3.1.0-rc.1', tag: 'next' }
+  candidate: { version: '3.1.0-rc.1', tag: 'next' },
+  dependencyCandidate: { version: '3.2.0-rc.1', tag: 'next-v32' }
+} as const;
+
+export const npmPackages = {
+  core: 'https://www.npmjs.com/package/pgsafe/v/3.2.0-rc.1',
+  wrapper: 'https://www.npmjs.com/package/@subodh001/pg-safe-migrate/v/3.2.0-rc.1'
 } as const;
 
 export const guides = [
   {
     id: 'cli', title: 'Install the CLI', summary: 'Choose a stable or opt-in release and run your first check.',
-    body: 'Pin an exact version in CI. The website playground uses the stable engine. The opt-in RC adds local Docker rehearsal.',
+    body: 'Pin an exact version in CI. The website playground uses stable 3.0.0. The rehearsal RC is on next and the Dependency Explorer RC is on next-v32.',
     command: 'npm install --save-dev pgsafe@3.0.0\nnpx --no-install pgsafe migrations --advisor',
     link: '/changelog', linkText: 'Published release history'
+  },
+  {
+    id: 'dependency-explorer', title: 'Try the Dependency Explorer RC', summary: 'Install the published v3.2.0-rc.1 CLI from next-v32.',
+    body: 'A direct dependency references the target object. A transitive dependency reaches it through another object. Export a graph and compare a migration against a reviewed baseline. RESTRICT refuses a drop when dependents remain; CASCADE may remove them and still trigger the static safety gate.',
+    command: 'npm install --save-dev pgsafe@next-v32\nnpx --no-install pgsafe dependencies reviewed-baseline.sql --format svg --output dependencies.svg\nnpx --no-install pgsafe impact migration.sql --schema reviewed-baseline.sql --format html --output impact.html',
+    link: '/demo', linkText: 'Explore the dependency and rollback fixtures'
   },
   {
     id: 'prisma', title: 'Prisma migrations', summary: 'Review generated migration.sql before deployment.',

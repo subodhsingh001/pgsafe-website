@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import { Demo } from './demo';
 
 export const metadata: Metadata = {
-  title: 'Migration demos',
-  description: 'Explore PostgreSQL dependency changes and a disposable rehearsal using reviewed fixture evidence.',
+  title: 'Dependency Explorer and migration demos',
+  description: 'Try the PGSAFE v3.2 RC dependency graph, compare CASCADE and RESTRICT impact, and review PostgreSQL schema rollback evidence.',
   alternates: { canonical: '/demo' }
 };
 
